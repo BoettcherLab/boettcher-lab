@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-21",
+  "updated": "2026-12-05",
   "sections": [
     {
       "id": "administration",
@@ -510,6 +510,12 @@
           "list": false,
           "location": "all",
           "roles": "all"
+        },
+        {
+          "html": "<strong>You MUST label your lab coat with your name.</strong>",
+          "list": false,
+          "location": "all",
+          "roles": "all"
         }
       ],
       "location": "ucb",
@@ -891,6 +897,24 @@
           "html": "Lost and found: If you find something lying around the lab, put it in the lost and found. It is cleared after each group clean-up — anything unclaimed by then is gone.",
           "list": false,
           "location": "all",
+          "roles": "all"
+        },
+        {
+          "html": "<strong>All lab members MUST label their lab coats with their names.</strong>",
+          "list": false,
+          "location": "all",
+          "roles": "all"
+        },
+        {
+          "html": "<strong>Lock the laboratory doors when leaving:</strong> If you are the last person to leave the lab, you MUST lock all lab doors behind you.",
+          "list": false,
+          "location": "all",
+          "roles": "all"
+        },
+        {
+          "html": "Tan Hall doors have two round lock/unlock buttons on the edge of the door, below the latch. Use the buttons to set the door to the locked position. Before closing the door, confirm that you have your key. Close the door fully and check that the outside handle cannot open it. If you are unsure which button locks the door, ask a lab member to demonstrate.",
+          "list": false,
+          "location": "ucb",
           "roles": "all"
         }
       ],
