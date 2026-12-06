@@ -1099,6 +1099,53 @@
       "signoff": null
     },
     {
+      "id": "undergraduate-research-for-credit-presentation",
+      "title": "[OPTIONAL] Undergraduate Research for Credit – Research Presentation",
+      "name": "Undergraduate Research for Credit – Research Presentation",
+      "sourceTitle": "Undergraduate Research for Credit – Research Presentation",
+      "section": "logistics",
+      "location": "all",
+      "roles": [
+        "undergrad"
+      ],
+      "condition": "always",
+      "signoff": null,
+      "lines": [
+        {
+          "html": "All undergraduates conducting research for academic credit are expected to give a short research presentation to Shannon or the research team as part of their assessment for a letter grade.",
+          "list": false
+        },
+        {
+          "html": "This is not intended to be a formal conference-style presentation, but rather an informal research update. It also helps Shannon become more familiar with your research and individual contributions, providing a stronger basis for writing future letters of recommendation.",
+          "list": false
+        },
+        {
+          "html": "The presentation can take place during a subgroup meeting, a group meeting, or a short individual meeting with Shannon. Your presentation should cover:",
+          "list": false
+        },
+        {
+          "html": "<strong>Research question and context:</strong> Introduce your project. What is the knowledge gap? Why is the problem important, who would benefit from solving it, and what has already been done?",
+          "list": true
+        },
+        {
+          "html": "<strong>Methods and approach:</strong> Explain how you designed your experiments and what you are trying to achieve.",
+          "list": true
+        },
+        {
+          "html": "<strong>Results and analysis:</strong> Present your key data, explain how you collected and analyzed it, and discuss what it means.",
+          "list": true
+        },
+        {
+          "html": "<strong>Next steps:</strong> Describe your planned experiments and future research directions.",
+          "list": true
+        },
+        {
+          "html": "<strong>Fewer than 10 slides and 15 minutes are sufficient.</strong>",
+          "list": false
+        }
+      ]
+    },
+    {
       "id": "potentiostat-orientation-and-etiquette",
       "title": "4.1 — Potentiostat Orientation",
       "lines": [
