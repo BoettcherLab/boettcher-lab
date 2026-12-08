@@ -1,20 +1,20 @@
 'use strict';
 const KEY='boettcher-document-guide-v2';
 let data;
-let saved={role:'grad',location:'both',activities:{potentiostat:true,instruments:false,cryogens:false,gases:false,bnc:false,piranha:false},complete:{}};
-try {const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x) saved={...saved,...x,activities:{...saved.activities,...x.activities},complete:x.complete||{}};}catch{}
+let saved={role:'grad',location:'both',complete:{}};
+try {const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x) saved={role:x.role||saved.role,location:x.location||saved.location,complete:x.complete||{}};}catch{}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const roman=['I','II','III','IV'];
 const names={'administration':'Administrative Setup','safety':'Lab Safety & EH&S Training','logistics':'Lab Logistics & Citizenship','equipment':'Instruments & Equipment'};
-const labels={potentiostat:'Potentiostat',instruments:'Other instruments',cryogens:'Cryogens',gases:'Compressed gases',bnc:'BNC facility',piranha:'Piranha solution'};
 function store(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{}}
 function matchesLocation(x){return x==='all'||saved.location==='both'||x===saved.location}
 function matchesRole(x){return x==='all'||x.includes(saved.role)}
-function visible(t){return matchesLocation(t.location)&&matchesRole(t.roles)&&(t.condition==='always'||!!saved.activities[t.condition])}
+function activitySpecific(t){return !!t.condition&&t.condition!=='always'}
+function visible(t){return matchesLocation(t.location)&&matchesRole(t.roles)&&(!activitySpecific(t)||t.lines.some(visibleLine))}
 function visibleLine(l){return matchesLocation(l.location||'all')&&matchesRole(l.roles||'all')}
 function applicable(){return data.tasks.filter(visible)}
-function courseTable(){return '<div class="table-scroll"><table><thead><tr><th>Course</th><th>Title</th><th>Frequency</th><th>Notes</th></tr></thead><tbody>'+data.trainings.filter(t=>(!t.course.includes('109')||saved.activities.cryogens)&&(!t.course.includes('111')||saved.activities.gases)).map(t=>'<tr><td>'+esc(t.course)+'</td><td>'+esc(t.title)+'</td><td>'+esc(t.frequency)+'</td><td>'+esc(t.notes)+'</td></tr>').join('')+'</tbody></table></div>'}
+function courseTable(){return '<div class="table-scroll"><table><thead><tr><th>Course</th><th>Title</th><th>Frequency</th><th>Notes</th></tr></thead><tbody>'+data.trainings.map(t=>'<tr><td>'+esc(t.course)+'</td><td>'+esc(t.title)+'</td><td>'+esc(t.frequency)+'</td><td>'+esc(t.notes)+'</td></tr>').join('')+'</tbody></table></div>'}
 function taskText(t){
  let output='',list=[];
  const flush=()=>{if(list.length){output+='<ul>'+list.map(x=>'<li>'+x+'</li>').join('')+'</ul>';list=[]}};
@@ -38,7 +38,7 @@ function render(){
   page+='<div class="table-scroll"><table class="task-table"><thead><tr><th>#</th><th>Section / Instructions</th><th>Done</th></tr></thead><tbody>';
   tasks.forEach((t,j)=>{
    const title=(t.sourceTitle||t.title||t.name).replace(/^\d+\.\d+\s*[—–-]\s*/, '');
-   page+='<tr><td class="number">'+(j+1)+'</td><td><details data-task="'+esc(t.id)+'"><summary>'+esc(title)+'</summary><div class="instructions">'+taskText(t)+'</div></details></td><td class="check-col"><input type="checkbox" aria-label="Mark '+esc(title)+' complete" data-check="'+esc(t.id)+'" '+(saved.complete[t.id]?'checked':'')+'></td></tr>';
+   page+='<tr><td class="number">'+(j+1)+'</td><td><details data-task="'+esc(t.id)+'"><summary>'+esc(title)+(activitySpecific(t)?' (if applicable)':'')+'</summary><div class="instructions">'+taskText(t)+'</div></details></td><td class="check-col"><input type="checkbox" aria-label="Mark '+esc(title)+' complete" data-check="'+esc(t.id)+'" '+(saved.complete[t.id]?'checked':'')+'></td></tr>';
   });
   page+='</tbody></table></div>';
   if(s.id==='equipment')page+='<div class="jobs-embed"><h3>Equipment Everywhere + Superuser Spreadsheet</h3><p><a href="https://docs.google.com/spreadsheets/d/1ZQLSnmgJmGB6u2VnZDe9SOowm1mUqNwXzju2ESyFlTo/edit?gid=1956073340#gid=1956073340" target="_blank" rel="noopener noreferrer">Open spreadsheet in Google Sheets</a> — equipment list and designated superusers/trainers.</p><iframe loading="lazy" title="Equipment Everywhere + Superuser Spreadsheet" src="https://docs.google.com/spreadsheets/d/1ZQLSnmgJmGB6u2VnZDe9SOowm1mUqNwXzju2ESyFlTo/preview?gid=1956073340" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="embed-note">Viewing requires access to the spreadsheet. If the embedded view is blocked, use the Google Sheets link above.</p></div>';
@@ -67,7 +67,7 @@ function showSearch(){
  const terms=q.split(/\s+/).filter(Boolean);
  searchMatches=searchIndex().filter(x=>terms.every(term=>(x.title+' '+x.section+' '+x.body).toLowerCase().includes(term))).slice(0,30);
  const count=searchMatches.length;result.hidden=false;
- if(!count){result.innerHTML='<p class="search-status">No matches for this appointment. Try a shorter term or change the position, location, or activity filters.</p>';return}
+ if(!count){result.innerHTML='<p class="search-status">No matches for this appointment. Try a shorter term or change the position or location filters.</p>';return}
  result.innerHTML='<p class="search-status">'+count+(count===30?' or more':'')+' matching result'+(count===1?'':'s')+'</p><ul class="search-result-list">'+searchMatches.map((x,i)=>'<li><button type="button" class="search-hit" data-search-index="'+i+'"><strong>'+esc(x.title)+'</strong><span>'+esc(x.section)+'</span><small>'+esc(x.body.slice(0,190)+(x.body.length>190?'…':''))+'</small></button></li>').join('')+'</ul>';
 }
 function openSearchResult(item){
@@ -77,7 +77,7 @@ function openSearchResult(item){
  else{target=document.getElementById(item.id);const d=target?.querySelector('details');if(d)d.open=true}
  if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
 }
-function progress(){const t=applicable().filter(x=>!x.title?.includes('[OPTIONAL]')),n=t.filter(x=>saved.complete[x.id]).length,pct=t.length?Math.round(100*n/t.length):0;$('#progress').textContent=n+' / '+t.length+' complete';$('#progressFill').style.width=pct+'%';$('#progressTrack').setAttribute('aria-valuenow',String(pct));}
+function progress(){const t=applicable().filter(x=>!activitySpecific(x)&&!x.title?.includes('[OPTIONAL]')),n=t.filter(x=>saved.complete[x.id]).length,pct=t.length?Math.round(100*n/t.length):0;$('#progress').textContent=n+' / '+t.length+' complete';$('#progressFill').style.width=pct+'%';$('#progressTrack').setAttribute('aria-valuenow',String(pct));}
 const SIGNATURE_ITEMS=[
  {item:'LHAT acknowledged + PPE / lab coat fitting + online EHS trainings completed + Emergency Response, Chemical Inventory, and Waste Disposal Quests',signer:'Matthew Zoerb, Martha Kubakh, or Sree Sundararaman (safety officer)'},
  {item:'Chemical Hygiene Plan read + all relevant SOPs signed + physical lab walk-through (including fume hood training and airflow check)',signer:'Wenbo Zhang'},
@@ -95,10 +95,8 @@ function printSheet(){
 async function init(){
  try{const res=await fetch('data.json',{cache:'no-store'});if(!res.ok)throw Error('Could not load onboarding guide');data=await res.json();
  $('#role').value=saved.role;$('#location').value=saved.location;
- $('#activity-options').innerHTML=Object.entries(labels).map(([id,t])=>'<label><input type="checkbox" data-activity="'+id+'" '+(saved.activities[id]?'checked':'')+'> '+esc(t)+'</label>').join('');
  $('#role').addEventListener('change',e=>{saved.role=e.target.value;store();render()});
  $('#location').addEventListener('change',e=>{saved.location=e.target.value;store();render()});
- $('#activity-options').addEventListener('change',e=>{if(e.target.dataset.activity){saved.activities[e.target.dataset.activity]=e.target.checked;store();render()}});
  $('#phases').addEventListener('change',e=>{if(e.target.dataset.check){saved.complete[e.target.dataset.check]=e.target.checked;store();progress()}});
  $('#reset').addEventListener('click',()=>{if(confirm('Clear this browser’s checklist checkmarks?')){saved.complete={};store();render()}});
  $('#search-query').addEventListener('input',showSearch);
