@@ -69,7 +69,7 @@ function searchIndex(){
  const items=[];
  data.tasks.filter(visible).forEach(t=>{const title=(t.sourceTitle||t.title||t.name).replace(/^\d+\.\d+\s*[—–-]\s*/, '');items.push({title,section:names[t.section],body:plainText(taskText(t)),kind:'task',id:t.id});});
  data.resources.forEach((r,i)=>items.push({title:r.label,section:'Quick Useful Links',body:plainText(r.display),kind:'resource',id:String(i)}));
- [['wcgw','What Could Go Wrong! (WCGW)'],['contacts','Group Roles & Contacts'],['emergency-contacts','UC Berkeley — Emergency & Facilities Contacts'],['signature-sheet','Signature Sheet'],['how-to','How to Use This Page']].forEach(([id,title])=>{const el=document.getElementById(id);if(el)items.push({title,section:'Reference section',body:(el.textContent||'').replace(/\s+/g,' ').trim(),kind:'section',id});});
+ [['wcgw','What Could Go Wrong! (WCGW)'],['contacts','Group Roles & Contacts'],['emergency-contacts','UC Berkeley — Emergency & Facilities Contacts'],['signature-sheet','Signature Sheet'],['how-to','How to Use This Page']].forEach(([id,title])=>{const el=document.getElementById(id);if(el&&!el.hidden)items.push({title,section:'Reference section',body:(el.textContent||'').replace(/\s+/g,' ').trim(),kind:'section',id});});
  return items;
 }
 let searchMatches=[];
