@@ -78,6 +78,25 @@
       "sourceTitle": "1.1 — University / Lab Credentials"
     },
     {
+      "id": "join-lab-roster",
+      "name": "Join the Lab Roster",
+      "title": "Join the Lab Roster",
+      "sourceTitle": "Join the Lab Roster",
+      "section": "safety",
+      "location": "all",
+      "roles": "all",
+      "condition": "always",
+      "signoff": null,
+      "lines": [
+        {
+          "html": "All new lab members must email Matthew Zoerb at <a href=\"mailto:matthew.zoerb@berkeley.edu\">matthew.zoerb@berkeley.edu</a> to request to be added to the lab roster.",
+          "list": false,
+          "location": "all",
+          "roles": "all"
+        }
+      ]
+    },
+    {
       "id": "lbnl-training-system-and-worker-protection-checklist",
       "title": "1.1 — University / Lab Credentials",
       "lines": [
