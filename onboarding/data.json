@@ -262,7 +262,7 @@
           "roles": "all"
         },
         {
-          "html": "To be added to the Boettcher Lab public website, fill out the <a href=\"https://forms.gle/bNGoNdvM5HHVnMB16\" target=\"_blank\" rel=\"noopener noreferrer\">Group Website Member Profile Form</a>.",
+          "html": "To be added to the Boettcher Lab public website, fill out the <a href=\"https://forms.gle/bNGoNdvM5HHVnMB16\" target=\"_blank\" rel=\"noopener noreferrer\">Group Website Member Profile Form</a>. If you would like to make specific changes to an existing profile, contact {{role:website}}.",
           "list": false,
           "location": "all",
           "roles": "all"
@@ -289,12 +289,6 @@
             "grad",
             "postdoc"
           ]
-        },
-        {
-          "html": "For your profile on the public group website, contact {{role:website}} with a short bio, photo and optional LinkedIn link.",
-          "list": false,
-          "location": "all",
-          "roles": "all"
         }
       ],
       "location": "all",
