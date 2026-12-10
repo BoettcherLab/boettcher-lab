@@ -666,12 +666,6 @@
           "list": false,
           "location": "all",
           "roles": "all"
-        },
-        {
-          "html": "Get the Safety Officer’s signature for this step.",
-          "list": false,
-          "location": "all",
-          "roles": "all"
         }
       ],
       "location": "ucb",
