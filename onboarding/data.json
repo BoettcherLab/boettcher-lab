@@ -89,7 +89,7 @@
       "signoff": null,
       "lines": [
         {
-          "html": "All new lab members must email Matthew Zoerb at <a href=\"mailto:matthew.zoerb@berkeley.edu\">matthew.zoerb@berkeley.edu</a> to request to be added to the lab roster.",
+          "html": "All new lab members must email {{role:inventory_manager}} to request to be added to the lab roster.",
           "list": false,
           "location": "all",
           "roles": "all"
@@ -119,7 +119,7 @@
           "roles": "all"
         },
         {
-          "html": "Email Yang (yangzhao0105@berkeley.edu) with details of your planned LBNL activities and any upcoming equipment training (SEM, XPS, etc.) so you can be added to the right WPCs.",
+          "html": "Email {{role:group_coordinator}} with details of your planned LBNL activities and any upcoming equipment training (SEM, XPS, etc.) so you can be added to the right WPCs.",
           "list": false,
           "location": "lbnl",
           "roles": "all"
@@ -250,7 +250,7 @@
       "title": "1.3 — Group Communications",
       "lines": [
         {
-          "html": "Email Yang Zhao (yangzhao0105@berkeley.edu) and ask to: join the group events calendar, group mailing list, and Slack groups. Include your phone number for internal contact.",
+          "html": "Email {{role:group_coordinator}} and ask to: join the group events calendar, group mailing list, and Slack groups. Include your phone number for internal contact.",
           "list": false,
           "location": "all",
           "roles": "all"
@@ -274,7 +274,7 @@
           "roles": "all"
         },
         {
-          "html": "Email Yiwen Sun (yiwen_sun74@berkeley.edu) to schedule your 20-minute Intro Talk at group meeting. Let her know your degree level (grad or postdoc).",
+          "html": "Email {{role:intro_talk}} to schedule your 20-minute Intro Talk at group meeting. Include your degree level (grad or postdoc).",
           "list": false,
           "location": "all",
           "roles": [
@@ -289,6 +289,12 @@
             "grad",
             "postdoc"
           ]
+        },
+        {
+          "html": "For your profile on the public group website, contact {{role:website}} with a short bio, photo and optional LinkedIn link.",
+          "list": false,
+          "location": "all",
+          "roles": "all"
         }
       ],
       "location": "all",
@@ -304,7 +310,7 @@
       "title": "1.4 — Desk, Bench & Purchasing",
       "lines": [
         {
-          "html": "Talk to Yang to get assigned an office desk and lab bench.",
+          "html": "Contact the relevant space coordinator to get assigned an office desk and lab bench: {{role:space_tan2}}; {{role:space_tan3}}; {{role:space_lbl}}.",
           "list": false,
           "location": "all",
           "roles": "all"
@@ -334,7 +340,7 @@
           ]
         },
         {
-          "html": "Find your assigned speedtype in the <a href=\"https://docs.google.com/spreadsheets/d/10JSOmpkA9MbAl59Z_J0-FoDNwpFc48jA1itPwIeRje4/edit?gid=0#gid=0\" target=\"_blank\" rel=\"noopener noreferrer\">Index Information Spreadsheet</a> (finalize your research plan with Shannon first). Ask Yang if you need clarification.",
+          "html": "Find your assigned speedtype in the <a href=\"https://docs.google.com/spreadsheets/d/10JSOmpkA9MbAl59Z_J0-FoDNwpFc48jA1itPwIeRje4/edit?gid=0#gid=0\" target=\"_blank\" rel=\"noopener noreferrer\">Index Information Spreadsheet</a> (finalize your research plan with Shannon first). Ask {{role:group_coordinator}} if you need clarification.",
           "list": true,
           "location": "ucb",
           "roles": [
@@ -446,13 +452,13 @@
           "roles": "all"
         },
         {
-          "html": "By default, files in a shared drive are accessible and editable by all group members. If you need privacy, create a folder in your personal drive and add a shortcut to Group Lab Data — this lets you control permissions (e.g., read-only for others). Ask Yang if you need help.",
+          "html": "By default, files in a shared drive are accessible and editable by all group members. If you need privacy, create a folder in your personal drive and add a shortcut to Group Lab Data — this lets you control permissions (e.g., read-only for others). Ask {{role:group_coordinator}} if you need help.",
           "list": true,
           "location": "all",
           "roles": "all"
         },
         {
-          "html": "Keep these essential shared folders updated — Shannon and Yang will follow up regularly:",
+          "html": "Keep these essential shared folders updated — Shannon and {{role:group_coordinator}} will follow up regularly:",
           "list": true,
           "location": "all",
           "roles": "all"
@@ -488,7 +494,7 @@
           "roles": "all"
         },
         {
-          "html": "The Group Internal Site folder has a specific organization system — talk to Yang before adding anything there.",
+          "html": "The Group Internal Site folder has a specific organization system — talk to {{role:internal_website}} before adding anything there.",
           "list": true,
           "location": "all",
           "roles": "all"
@@ -513,7 +519,7 @@
           "roles": "all"
         },
         {
-          "html": "LHAT: Acknowledge the group Laboratory Hazard Assessment Tool document under &quot;Workspace&quot; in RSS. Ask Yang to add you — you will receive an email with a link.",
+          "html": "LHAT: Acknowledge the group Laboratory Hazard Assessment Tool document under &quot;Workspace&quot; in RSS. Ask {{role:safety_lead}} to add you — you will receive an email with a link.",
           "list": true,
           "location": "all",
           "roles": "all"
@@ -550,7 +556,7 @@
       "title": "3.2 — EHS Required Online Trainings",
       "lines": [
         {
-          "html": "Complete all required trainings at the <a href=\"https://uc.sumtotal.host/rcore/c/dash/home?domain=4&amp;isDeepLink=1\" target=\"_blank\" rel=\"noopener noreferrer\">UC Learning Center</a>. Send a screenshot of your Training Transcript page to Wenbo Zhang (wen_zhang@berkeley.edu) when done — this is required before the lab walk-through.",
+          "html": "Complete all required trainings at the <a href=\"https://uc.sumtotal.host/rcore/c/dash/home?domain=4&amp;isDeepLink=1\" target=\"_blank\" rel=\"noopener noreferrer\">UC Learning Center</a>. Send a screenshot of your Training Transcript page to {{role:safety_walkthrough}} when done — this is required before the lab walk-through.",
           "list": false,
           "location": "all",
           "roles": "all"
@@ -576,7 +582,7 @@
           "roles": "all"
         },
         {
-          "html": "<strong>New hazardous experiments:</strong> Anyone planning to perform a new type of hazardous experiment must create a new Standard Operating Procedure (SOP) for that type of experiment. The SOP must be reviewed by <strong>Yang Zhao and EH&amp;S</strong> before any work begins.",
+          "html": "<strong>New hazardous experiments:</strong> Anyone planning to perform a new type of hazardous experiment must create a new Standard Operating Procedure (SOP) for that type of experiment. The SOP must be reviewed by <strong>{{role:safety_lead}} and EH&amp;S</strong> before any work begins.",
           "list": false,
           "location": "all",
           "roles": "all"
@@ -644,7 +650,7 @@
       "title": "3.4 — Lab Walk-Through with Safety Officer",
       "lines": [
         {
-          "html": "After completing your EHS trainings (3.2) and sending your transcript to Wenbo, schedule your in-person lab walk-through. Wear PPE when in the lab.",
+          "html": "After completing your EHS trainings (3.2) and sending your transcript to {{role:safety_walkthrough}}, schedule your in-person lab walk-through. Wear PPE when in the lab.",
           "list": false,
           "location": "all",
           "roles": "all"
@@ -723,7 +729,7 @@
           "roles": "all"
         },
         {
-          "html": "⚠️ Piranha solution (H₂SO₄ / H₂O₂) requires specific training before use. Contact Meg Takezawa for training on handling and disposal before working with Piranha. Butyl rubber gloves are mandatory — standard nitrile is not adequate.",
+          "html": "⚠️ Piranha solution (H₂SO₄ / H₂O₂) requires specific training before use. Contact {{role:piranha_trainer}} for training on handling and disposal before working with Piranha. Butyl rubber gloves are mandatory — standard nitrile is not adequate.",
           "list": true,
           "location": "all",
           "roles": "all"
@@ -890,7 +896,7 @@
       "condition": "piranha",
       "lines": [
         {
-          "html": "Contact Meg Takezawa for specific training and approval before handling or disposing of Piranha solution. Follow the current SOP, hazard assessment, and chemical-specific glove compatibility guidance.",
+          "html": "Contact {{role:piranha_trainer}} for specific training and approval before handling or disposing of Piranha solution. Follow the current SOP, hazard assessment, and chemical-specific glove compatibility guidance.",
           "list": false
         }
       ],
@@ -1017,7 +1023,7 @@
       "title": "Group Cleanup",
       "lines": [
         {
-          "html": "Group cleanup takes place every other Friday in Tan 2 and Tan 3 (campus members). If you have a specific task that you would like to help with, inform Sree and Martha in advance. Otherwise, they will assign you a task. All group members must be present for the entire group clean up.",
+          "html": "Group cleanup takes place every other Friday in Tan 2 and Tan 3 (campus members). If you have a specific task that you would like to help with, inform {{role:cleanup}} in advance. Otherwise, they will assign you a task. All group members must be present for the entire group clean up.",
           "list": false,
           "location": "ucb",
           "roles": "all"
@@ -1042,7 +1048,7 @@
           "roles": "all"
         },
         {
-          "html": "Log in to the RSS Chemical Inventory App at <a href=\"https://app.riskandsafety.com\" target=\"_blank\" rel=\"noopener noreferrer\">app.riskandsafety.com</a> using your @berkeley.edu email. Download the mobile app for barcode scanning (<a href=\"https://apps.apple.com/us/app/risk-safety-solutions/id1049868338\" target=\"_blank\" rel=\"noopener noreferrer\">iOS</a> · <a href=\"https://play.google.com/store/apps/details?id=com.riskandsafety.rss\" target=\"_blank\" rel=\"noopener noreferrer\">Android</a>). See also the <a href=\"https://ehs.berkeley.edu/safety-subjects/chemical-safety/chemical-inventory\" target=\"_blank\" rel=\"noopener noreferrer\">EHS RSS Inventory Tutorial</a>. If the lab inventory doesn&#x27;t appear, email Matthew Zoerb (matthew.zoerb@berkeley.edu) to be added to the roster.",
+          "html": "Log in to the RSS Chemical Inventory App at <a href=\"https://app.riskandsafety.com\" target=\"_blank\" rel=\"noopener noreferrer\">app.riskandsafety.com</a> using your @berkeley.edu email. Download the mobile app for barcode scanning (<a href=\"https://apps.apple.com/us/app/risk-safety-solutions/id1049868338\" target=\"_blank\" rel=\"noopener noreferrer\">iOS</a> · <a href=\"https://play.google.com/store/apps/details?id=com.riskandsafety.rss\" target=\"_blank\" rel=\"noopener noreferrer\">Android</a>). See also the <a href=\"https://ehs.berkeley.edu/safety-subjects/chemical-safety/chemical-inventory\" target=\"_blank\" rel=\"noopener noreferrer\">EHS RSS Inventory Tutorial</a>. If the lab inventory doesn&#x27;t appear, email {{role:inventory_manager}} to be added to the roster.",
           "list": false,
           "location": "ucb",
           "roles": "all"
@@ -1284,7 +1290,7 @@
           "roles": "all"
         },
         {
-          "html": "Conflicts → speak to the people involved first. If unresolved, contact the current Potentiostat Governor.",
+          "html": "Conflicts → speak to the people involved first. If unresolved, contact the current {{role:potentiostat_governor}}.",
           "list": true,
           "location": "all",
           "roles": "all"
@@ -1309,7 +1315,7 @@
       "title": "4.2 — Other Instrument Training",
       "lines": [
         {
-          "html": "For B30 equipment at Chu Hall (SEM, XPS, major instruments), ask Yang for access to the equipment lists and ensure you are added to the relevant WPCs before training.",
+          "html": "For B30 equipment at Chu Hall (SEM, XPS, major instruments), ask {{role:group_coordinator}} for access to the equipment lists and ensure you are added to the relevant WPCs before training.",
           "list": false,
           "location": "lbnl",
           "roles": "all"
@@ -1334,7 +1340,7 @@
       "title": "4.3 — Gas Cylinders & Dewars",
       "lines": [
         {
-          "html": "The two most common gas suppliers for UC Berkeley labs are Airgas and Linde-Praxair — both deliver directly to the lab. See the <a href=\"https://drive.google.com/file/d/1lXMHrwPW0uRBrFvAL5uLEbAjNtVU9KMO/view?usp=sharing\" target=\"_blank\" rel=\"noopener noreferrer\">Airgas ordering instructions</a> for how to place an order. Ask Yang for the correct speedtype before ordering.",
+          "html": "The two most common gas suppliers for UC Berkeley labs are Airgas and Linde-Praxair — both deliver directly to the lab. See the <a href=\"https://drive.google.com/file/d/1lXMHrwPW0uRBrFvAL5uLEbAjNtVU9KMO/view?usp=sharing\" target=\"_blank\" rel=\"noopener noreferrer\">Airgas ordering instructions</a> for how to place an order. Ask {{role:group_coordinator}} for the correct speedtype before ordering.",
           "list": false,
           "location": "ucb",
           "roles": "all"
@@ -1377,7 +1383,7 @@
           "roles": "all"
         },
         {
-          "html": "Speak with <strong>Arun</strong> if you have any questions about gas lines, regulator setup, or safe cylinder handling. Complete any required site-specific compressed-gas safety training before independently working with cylinders.",
+          "html": "Speak with {{role:gas_lines}} if you have any questions about gas lines, regulator setup, or safe cylinder handling. Complete any required site-specific compressed-gas safety training before independently working with cylinders.",
           "list": false,
           "location": "all",
           "roles": "all"
@@ -1574,110 +1580,7 @@
       "missing": false
     }
   ],
-  "contacts": [
-    {
-      "role": "Group Coordinator",
-      "name": "Yang Zhao",
-      "email": "yangzhao0105@berkeley.edu",
-      "responsibility": "Calendar, Slack, mailing list, Drive, desk/bench, LBNL WPC, purchasing speedtype"
-    },
-    {
-      "role": "Chemical Inventory",
-      "name": "Matthew Zoerb",
-      "email": "matthew.zoerb@berkeley.edu",
-      "responsibility": "RSS access + training, L@B roster, inventory training"
-    },
-    {
-      "role": "Campus Safety Officer",
-      "name": "Yang Zhao",
-      "email": "yangzhao0105@berkeley.edu",
-      "responsibility": "Campus lab safety and EHS inspection coordination"
-    },
-    {
-      "role": "Safety Walk-Through",
-      "name": "Wenbo Zhang",
-      "email": "wen_zhang@berkeley.edu",
-      "responsibility": "Walk-through, EHS transcript review, SOP handbook sign-off"
-    },
-    {
-      "role": "Campus Safety Officer",
-      "name": "Martha",
-      "email": "",
-      "responsibility": "Campus lab safety guidance and training"
-    },
-    {
-      "role": "Campus Safety Officer",
-      "name": "Sree",
-      "email": "",
-      "responsibility": "Campus lab safety guidance and training"
-    },
-    {
-      "role": "Campus Safety Officer",
-      "name": "Matthew Zoerb",
-      "email": "matthew.zoerb@berkeley.edu",
-      "responsibility": "Campus lab safety guidance, chemical inventory and RSS"
-    },
-    {
-      "role": "Campus Safety Officer",
-      "name": "Wenbo Zhang",
-      "email": "wen_zhang@berkeley.edu",
-      "responsibility": "Campus lab safety guidance, walk-throughs, EHS training transcript review and SOP sign-off"
-    },
-    {
-      "role": "Hazardous Waste — Tan 2",
-      "name": "Meg Takezawa",
-      "email": "meg_takezawa@berkeley.edu",
-      "responsibility": "Waste management and pickup, Piranha training"
-    },
-    {
-      "role": "Hazardous Waste — Tan 3",
-      "name": "Richik Haldar",
-      "email": "richikhaldar25@berkeley.edu",
-      "responsibility": "Waste management and pickup"
-    },
-    {
-      "role": "Potentiostat Governor",
-      "name": "Catherine Wallace",
-      "email": "cswallace@berkeley.edu",
-      "responsibility": "Potentiostat scheduling conflicts"
-    },
-    {
-      "role": "Purchasing Officer",
-      "name": "Jihan Zhang",
-      "email": "jihan_zhang@berkeley.edu",
-      "responsibility": "AEM/BPM purchasing orders"
-    },
-    {
-      "role": "Snacks Manager",
-      "name": "Jihan Zhang",
-      "email": "",
-      "responsibility": "Group meeting snacks"
-    },
-    {
-      "role": "Website",
-      "name": "Nicole Sagui",
-      "email": "",
-      "responsibility": "Public group website profiles"
-    },
-    {
-      "role": "Intro Talk",
-      "name": "Yiwen Sun",
-      "email": "yiwen_sun74@berkeley.edu",
-      "responsibility": "20-min intro talk scheduling [GRAD/POSTDOC]"
-    },
-    {
-      "role": "Packages + Cardboard",
-      "name": "All visiting students",
-      "email": "",
-      "responsibility": "Bring cardboard boxes downstairs and bring packages up from the shipping bay."
-    },
-    {
-      "role": "PI",
-      "name": "Shannon Boettcher",
-      "email": "",
-      "responsibility": ""
-    }
-  ],
+  "contacts": [],
   "trainings": [
     {
       "course": "EHS 101 / EHS 103",

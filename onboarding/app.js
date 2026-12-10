@@ -1,10 +1,19 @@
 'use strict';
 const KEY='boettcher-document-guide-v2';
 let data;
+let directory={roles:{},verifiedAt:null};
+let directoryFallback=false;
 let saved={role:'grad',location:'both',complete:{}};
 try {const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x) saved={role:x.role||saved.role,location:x.location||saved.location,complete:x.complete||{}};}catch{}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jobsUrl='https://docs.google.com/spreadsheets/d/1Z7RrsoEdxLm7JeBpL2ujAhubBuPMMLZ0RDjtRDfDG5k/edit';
+function roleRecord(id){return directory.roles[id]||{label:id.replace(/_/g,' '),people:[],status:'incomplete'};}
+function peopleHtml(id,includeRole=true){const r=roleRecord(id);const p=r.people.map(x=>esc(x.name)+(x.email?' (<a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a>)':'')).join(' / ');const issue=r.status!=='assigned'?' — '+(p?'additional assignment unverified':'assignment unavailable')+'; <a href="'+jobsUrl+'" target="_blank" rel="noopener noreferrer">check Group Jobs</a>':'';return (includeRole?'<strong>'+esc(r.label)+'</strong>: ':'')+p+issue;}
+function roleTokens(s){return s.replace(/\{\{role:([a-z0-9_]+)\}\}/g,(_,id)=>peopleHtml(id));}
+function signerText(id){const r=roleRecord(id);return (r.people.map(p=>p.name).join(' or ')||r.label+' — confirm in Group Jobs')+(r.status!=='assigned'&&r.people.length?' (additional assignments unverified)':'');}
+function directoryStatus(){if(!directory.verifiedAt)return 'Contact directory unavailable — check Group Jobs before relying on contact assignments.';const date=new Date(directory.verifiedAt);const stale=Date.now()-date.getTime()>48*3600000;return (directoryFallback?'Using bundled contact snapshot. ':'')+(stale?'Contact directory may be out of date. ':'')+'Last verified: '+date.toLocaleString('en-US',{timeZone:'America/Los_Angeles'})+' Pacific time.';}
+async function loadDirectory(){for(const [url,fallback] of [['https://raw.githubusercontent.com/BoettcherLab/boettcher-lab/main/onboarding/contacts.json',false],['contacts.json',true]]){try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('contacts unavailable');const v=await r.json();if(v.schema!==1||!v.roles||!v.verifiedAt)throw Error('invalid directory');directory=v;directoryFallback=fallback;return;}catch{}}}
 const roman=['I','II','III','IV'];
 const names={'administration':'Administrative Setup','safety':'Lab Safety & EH&S Training','logistics':'Lab Logistics & Citizenship','equipment':'Instruments & Equipment'};
 function store(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{}}
@@ -18,9 +27,9 @@ function courseTable(){return '<div class="table-scroll"><table><thead><tr><th>C
 function taskText(t){
  let output='',list=[];
  const flush=()=>{if(list.length){output+='<ul>'+list.map(x=>'<li>'+x+'</li>').join('')+'</ul>';list=[]}};
- for(const line of t.lines.filter(visibleLine)){if(line.list){list.push(line.html)}else{flush();output+='<p>'+line.html+'</p>'}}flush();
+ for(const line of t.lines.filter(visibleLine)){if(line.list){list.push(roleTokens(line.html))}else{flush();output+='<p>'+roleTokens(line.html)+'</p>'}}flush();
  if(t.trainingTable)output+=courseTable();
- if(t.signoff!==null&&t.signoff!==undefined)output+='<p>Get a Safety Officer’s signature for this step.</p>';
+ if(t.signoff!==null&&t.signoff!==undefined){const role=t.signoff===10?null:t.signoff===11?'potentiostat_governor':[3,4,6].includes(t.signoff)?'safety_walkthrough':'safety_signers';output+='<p>Get the signature of '+(role?peopleHtml(role):'your research mentor')+' for this step.</p>';}
  return output;
 }
 function tasksFor(s){return applicable().filter(t=>t.section===s)}
@@ -48,6 +57,9 @@ function render(){
  $('#phases').querySelectorAll('details[data-task]').forEach(el=>{el.open=openedTasks.has(el.dataset.task)});
  $('#resource-rows').innerHTML=data.resources.map(r=>'<tr><td>'+esc(r.label)+'</td><td>'+r.display+'</td></tr>').join('');
  $('#signature-preview').innerHTML=signatureHtml();
+ $('#contact-status').textContent=directoryStatus();
+ $('#role-contact-rows').innerHTML=Object.keys(directory.roles).map(id=>'<tr><td>'+esc(roleRecord(id).label)+'</td><td>'+peopleHtml(id,false)+'</td></tr>').join('');
+ document.querySelectorAll('[data-contact-role]').forEach(el=>{el.innerHTML=peopleHtml(el.dataset.contactRole,false);});
  progress();
  if($('#search-query')?.value.trim())showSearch();
 }
@@ -79,13 +91,13 @@ function openSearchResult(item){
 }
 function progress(){const t=applicable().filter(x=>!activitySpecific(x)&&!x.title?.includes('[OPTIONAL]')),n=t.filter(x=>saved.complete[x.id]).length,pct=t.length?Math.round(100*n/t.length):0;$('#progress').textContent=n+' / '+t.length+' complete';$('#progressFill').style.width=pct+'%';$('#progressTrack').setAttribute('aria-valuenow',String(pct));}
 const SIGNATURE_ITEMS=[
- {item:'LHAT acknowledged + PPE / lab coat fitting + online EHS trainings completed + Emergency Response, Chemical Inventory, and Waste Disposal Quests',signer:'Matthew Zoerb, Martha Kubakh, or Sree Sundararaman (safety officer)'},
- {item:'Chemical Hygiene Plan read + all relevant SOPs signed + physical lab walk-through (including fume hood training and airflow check)',signer:'Wenbo Zhang'},
+ {item:'LHAT acknowledged + PPE / lab coat fitting + online EHS trainings completed + Emergency Response, Chemical Inventory, and Waste Disposal Quests',role:'safety_signers'},
+ {item:'Chemical Hygiene Plan read + all relevant SOPs signed + physical lab walk-through (including fume hood training and airflow check)',role:'safety_walkthrough'},
  {item:'1st Experiment Risk Assessment Form',signer:'Mentor'},
- {item:'Potentiostat orientation (if needed)',signer:'Catherine Wallace'}
+ {item:'Potentiostat orientation (if needed)',role:'potentiostat_governor'}
 ];
 function signatureHtml(){
-return '<article class="signature-document"><h2>Signature Sheet</h2><p>Trainee name: ______________________ Start date: ____________ Mentor: ____________________</p><p>Complete steps in order and obtain the indicated signatures. Final authorization may be signed by Shannon Boettcher or Yang Zhao before independent work begins.</p><table><thead><tr><th>#</th><th>Item</th><th>Trainer’s Signature + Initials</th><th>Date</th></tr></thead><tbody>'+SIGNATURE_ITEMS.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.item)+'</td><td>'+(x.signer?'<strong>'+esc(x.signer)+'</strong><div style="margin-top:10px">____________________________</div>':'____________________________')+'</td><td>__________</td></tr>').join('')+'</tbody></table><h3>Final Sign-Off</h3><p>I confirm that the trainee named above has completed all required onboarding steps and is authorized to begin independent laboratory work.</p><p>Trainee signature: _________________________ Date: ____________</p><p>Mentor signature: _________________________ Date: ____________</p><p>Final approval (Shannon Boettcher or Yang Zhao): _________________________ Date: ____________</p></article>'
+return '<article class="signature-document"><h2>Signature Sheet</h2><p>Trainee name: ______________________ Start date: ____________ Mentor: ____________________</p><p>Complete steps in order and obtain the indicated signatures. Final authorization may be signed by '+esc(signerText('final_signers'))+' before independent work begins.</p><table><thead><tr><th>#</th><th>Item</th><th>Trainer’s Signature + Initials</th><th>Date</th></tr></thead><tbody>'+SIGNATURE_ITEMS.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.item)+'</td><td>'+((x.role||x.signer)?'<strong>'+esc(x.role?signerText(x.role):x.signer)+'</strong><div style="margin-top:10px">____________________________</div>':'____________________________')+'</td><td>__________</td></tr>').join('')+'</tbody></table><h3>Final Sign-Off</h3><p>I confirm that the trainee named above has completed all required onboarding steps and is authorized to begin independent laboratory work.</p><p>Trainee signature: _________________________ Date: ____________</p><p>Mentor signature: _________________________ Date: ____________</p><p>Final approval ('+esc(signerText('final_signers'))+'): _________________________ Date: ____________</p><p>'+esc(directoryStatus())+'</p></article>'
 }
 function printSheet(){
  const w=window.open('','_blank');
@@ -93,7 +105,7 @@ function printSheet(){
  w.document.open();w.document.write('<!doctype html><html><head><title>Boettcher Lab — Signature Sheet</title><meta charset="utf-8"><style>body{font:12px Arial,sans-serif;margin:36px;color:#111}h2{font-size:22px}h3{font-size:16px;margin-top:30px}p{line-height:1.6}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{border:1px solid #888;padding:10px 7px;text-align:left;vertical-align:top}th{background:#eee}tr{break-inside:avoid}.print-action{margin-bottom:20px;padding:10px 16px;background:#002a54;color:white;border:0;cursor:pointer}@media print{.print-action{display:none}body{margin:0}}</style></head><body><button class="print-action" onclick="window.print()">Print / Save as PDF</button>'+signatureHtml()+'</body></html>');w.document.close();w.focus();
 }
 async function init(){
- try{const res=await fetch('data.json',{cache:'no-store'});if(!res.ok)throw Error('Could not load onboarding guide');data=await res.json();
+ try{const res=await fetch('data.json',{cache:'no-store'});if(!res.ok)throw Error('Could not load onboarding guide');data=await res.json();await loadDirectory();
  $('#role').value=saved.role;$('#location').value=saved.location;
  $('#role').addEventListener('change',e=>{saved.role=e.target.value;store();render()});
  $('#location').addEventListener('change',e=>{saved.location=e.target.value;store();render()});
