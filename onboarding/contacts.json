@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "sourceTab": "2026",
+  "verifiedAt": "2026-12-10T19:11:00.069Z",
+  "roles": {
+    "inventory_manager": {
+      "label": "Inventory Manager",
+      "people": [
+        {
+          "name": "Matthew Zoerb",
+          "email": "matthew.zoerb@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "safety_lead": {
+      "label": "Campus Safety Officer",
+      "people": [
+        {
+          "name": "Yang Zhao",
+          "email": "yangzhao0105@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "safety_walkthrough": {
+      "label": "Safety Walk-Through Coordinator",
+      "people": [
+        {
+          "name": "Wenbo Zhang",
+          "email": "wen_zhang@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "potentiostat_governor": {
+      "label": "Potentiostat Governor",
+      "people": [
+        {
+          "name": "Catherine Wallace",
+          "email": "cswallace@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "waste_tan2": {
+      "label": "Hazardous Waste — Tan 2",
+      "people": [
+        {
+          "name": "Meg Takezawa",
+          "email": "meg_takezawa@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "waste_tan3": {
+      "label": "Hazardous Waste — Tan 3",
+      "people": [
+        {
+          "name": "Richik Haldar",
+          "email": "richikhaldar25@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "waste_lbl": {
+      "label": "Hazardous Waste — LBNL",
+      "people": [],
+      "unresolved": 1,
+      "status": "incomplete"
+    },
+    "website": {
+      "label": "External Website Manager",
+      "people": [
+        {
+          "name": "Matthew Zoerb",
+          "email": "matthew.zoerb@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "internal_website": {
+      "label": "Internal Website Manager",
+      "people": [
+        {
+          "name": "Yang Zhao",
+          "email": "yangzhao0105@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "intro_talk": {
+      "label": "Group Meeting Coordinator",
+      "people": [
+        {
+          "name": "Yiwen Sun",
+          "email": "yiwen_sun74@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "purchasing": {
+      "label": "Purchasing Officer — AEM/BPM",
+      "people": [
+        {
+          "name": "Jihan Zhang",
+          "email": "jihan_zhang@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "space_tan2": {
+      "label": "Tan 2 Space Coordinators",
+      "people": [
+        {
+          "name": "Martha Kubakh",
+          "email": ""
+        },
+        {
+          "name": "Sree Sundararaman",
+          "email": ""
+        },
+        {
+          "name": "Yang Zhao",
+          "email": "yangzhao0105@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "space_tan3": {
+      "label": "Tan 3 Space Coordinators",
+      "people": [
+        {
+          "name": "Martha Kubakh",
+          "email": ""
+        },
+        {
+          "name": "Sree Sundararaman",
+          "email": ""
+        },
+        {
+          "name": "Yang Zhao",
+          "email": "yangzhao0105@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "space_lbl": {
+      "label": "LBNL Space Coordinator",
+      "people": [
+        {
+          "name": "Yang Zhao",
+          "email": "yangzhao0105@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "group_coordinator": {
+      "label": "Group Coordinator",
+      "people": [
+        {
+          "name": "Yang Zhao",
+          "email": "yangzhao0105@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "safety_signers": {
+      "label": "Authorized Safety Training Signers",
+      "people": [
+        {
+          "name": "Matthew Zoerb",
+          "email": "matthew.zoerb@berkeley.edu"
+        },
+        {
+          "name": "Martha Kubakh",
+          "email": ""
+        },
+        {
+          "name": "Sree Sundararaman",
+          "email": ""
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "final_signers": {
+      "label": "Authorized Final Signers",
+      "people": [
+        {
+          "name": "Shannon Boettcher",
+          "email": ""
+        },
+        {
+          "name": "Yang Zhao",
+          "email": "yangzhao0105@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "cleanup": {
+      "label": "Group Cleanup Coordinators",
+      "people": [
+        {
+          "name": "Martha Kubakh",
+          "email": ""
+        },
+        {
+          "name": "Sree Sundararaman",
+          "email": ""
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "gas_lines": {
+      "label": "Gas Line Contact",
+      "people": [
+        {
+          "name": "Arunavo Chakraborty",
+          "email": ""
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "piranha_trainer": {
+      "label": "Piranha Training Contact",
+      "people": [
+        {
+          "name": "Meg Takezawa",
+          "email": "meg_takezawa@berkeley.edu"
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    },
+    "pi": {
+      "label": "Principal Investigator",
+      "people": [
+        {
+          "name": "Shannon Boettcher",
+          "email": ""
+        }
+      ],
+      "unresolved": 0,
+      "status": "assigned"
+    }
+  }
+}
