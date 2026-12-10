@@ -946,6 +946,79 @@
       "sourceTitle": "Lab Norms & Housekeeping"
     },
     {
+      "id": "college-of-chemistry-maintenance-requests",
+      "name": "College of Chemistry Maintenance Requests",
+      "title": "College of Chemistry Maintenance Requests",
+      "sourceTitle": "College of Chemistry Maintenance Requests",
+      "section": "logistics",
+      "location": "ucb",
+      "roles": "all",
+      "condition": "always",
+      "signoff": null,
+      "lines": [
+        {
+          "html": "<strong>Emergency maintenance (24/7):</strong> Call <a href=\"tel:5106436060\">510-643-6060</a>. The call will roll over to Campus Facilities Services; press option 1 when prompted. Examples include flooding, down fume hoods, broken locks that prevent doors from being secured, building systems failures (such as chilled water), and elevator failures.",
+          "list": false,
+          "location": "ucb",
+          "roles": "all"
+        },
+        {
+          "html": "<strong>Incident response:</strong> Know the location of the College of Chemistry Laboratory Incident Guide posted in your lab. It explains whom to call for life-threatening and non-life-threatening emergencies. For immediate threats to life or safety, call 911 first. The guide and other resources are available on the <a href=\"https://chemistry.berkeley.edu/facilities-operations/engineering-management\" target=\"_blank\" rel=\"noopener noreferrer\">College of Chemistry Engineering Management website</a>.",
+          "list": false,
+          "location": "ucb",
+          "roles": "all"
+        },
+        {
+          "html": "<strong>Non-emergency maintenance:</strong> Submit a detailed request using the <a href=\"https://chemapps.berkeley.edu/xnet/Chem_Request/index.cfm\" target=\"_blank\" rel=\"noopener noreferrer\">College of Chemistry maintenance request form</a> (CalNet login required), or email <a href=\"mailto:chem_request@berkeley.edu\">chem_request@berkeley.edu</a> directly. The online form generates an email to the same address. This inbox is <strong>not monitored outside regular business hours</strong>.",
+          "list": false,
+          "location": "ucb",
+          "roles": "all"
+        },
+        {
+          "html": "<strong>Work order tracking:</strong> Once the request is submitted to Campus Facilities Services’ Maximo system, you will receive an automated email containing the work order information. Reply directly to that email for status updates.",
+          "list": false,
+          "location": "ucb",
+          "roles": "all"
+        },
+        {
+          "html": "<strong>Campus Facilities Services priority classifications:</strong>",
+          "list": false,
+          "location": "ucb",
+          "roles": "all"
+        },
+        {
+          "html": "<strong>URGNT — 24 hours:</strong> Power outages, major steam leaks, flooding, down fume hoods, building systems, cold rooms, and security issues.",
+          "list": true,
+          "location": "ucb",
+          "roles": "all"
+        },
+        {
+          "html": "<strong>HIGH — 5 business days:</strong> Down autoclaves, clogged sinks, and lab temperature issues.",
+          "list": true,
+          "location": "ucb",
+          "roles": "all"
+        },
+        {
+          "html": "<strong>MED — 30 business days:</strong> Office temperature issues, minor water leaks, and 50% or more of the lights out in a space.",
+          "list": true,
+          "location": "ucb",
+          "roles": "all"
+        },
+        {
+          "html": "<strong>LOW — 45 business days:</strong> Minor facilities repairs, including broken or stained ceiling tiles, burned-out light bulbs, and wall repairs.",
+          "list": true,
+          "location": "ucb",
+          "roles": "all"
+        },
+        {
+          "html": "See <a href=\"https://facilities.berkeley.edu/services\" target=\"_blank\" rel=\"noopener noreferrer\">Campus Facilities Services</a> for more information about maintenance prioritization. Staffing shortages may delay responses beyond the assigned priority window. Facilities Services requests that you allow the assigned window to pass before asking for a status update. Do not delay reporting an emergency or a newly unsafe condition.",
+          "list": false,
+          "location": "ucb",
+          "roles": "all"
+        }
+      ]
+    },
+    {
       "id": "tan-hall-group-cleanup",
       "title": "Group Cleanup",
       "lines": [
